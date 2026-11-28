@@ -7,15 +7,15 @@ package com.geekagain.stopthread;
 public class CanInterrupt {
     public static void main(String[] args) {
 
-        Runnable runnable =new Runnable() {
+        Runnable runnable = new Runnable() {
             @Override
             public void run() {
-                int num =0 ;
-                while(num<=10000){
-                    if(num % 100 ==0){
-                        System.out.println(num+" 100 得倍数");
+                int num = 0;
+                while (num <= 1000) {
+                    if (num % 100 == 0) {
+                        System.out.println(num + " 100 得倍数");
                     }
-                    num ++;
+                    num++;
                     try {
                         Thread.sleep(10);
                     } catch (InterruptedException e) {
@@ -24,10 +24,12 @@ public class CanInterrupt {
                 }
             }
         };
+
+
         Thread thread = new Thread(runnable);
         thread.start();
         try {
-            Thread.sleep(5000);
+            Thread.sleep(500);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }

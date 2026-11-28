@@ -29,7 +29,7 @@ public class NIOClient {
 			while (ite.hasNext()) {
 				SelectionKey key = ite.next();
 				ite.remove();
-				// Á¬½ÓÊÂ¼ş·¢Éú
+				// è¿æ¥äº‹ä»¶å‘ç”Ÿ
 				if (key.isConnectable()) {
 					connect(key);
 				} else if (key.isReadable()) {
@@ -40,26 +40,26 @@ public class NIOClient {
 	}
 
 	/**
-	 * ´¦Àí¶ÁÈ¡·şÎñ¶Ë·¢À´µÄĞÅÏ¢ µÄÊÂ¼ş
+	 * å¤„ç†è¯»å–æœåŠ¡ç«¯å‘æ¥çš„ä¿¡æ¯ çš„äº‹ä»¶
 	 * 
 	 * @param key
 	 * @throws IOException
 	 */
 	public void read(SelectionKey key) throws IOException {
 		SocketChannel channel = (SocketChannel) key.channel();
-		// ´´½¨¶ÁÈ¡µÄ»º³åÇø
+		// åˆ›å»ºè¯»å–çš„ç¼“å†²åŒº
 		ByteBuffer buffer = ByteBuffer.allocate(100);
 		channel.read(buffer);
 		byte[] data = buffer.array();
 		String msg = new String(data).trim();
-		System.out.println("¿Í»§¶ËÊÕµ½ĞÅÏ¢£º" + msg);
+		System.out.println("å®¢æˆ·ç«¯æ”¶åˆ°ä¿¡æ¯ï¼š" + msg);
 		channel.close();
 		key.selector().close();
 	}
 
 	public void connect(SelectionKey key) throws IOException {
 		SocketChannel channel = (SocketChannel) key.channel();
-		// Èç¹ûÕıÔÚÁ¬½Ó£¬ÔòÍê³ÉÁ¬½Ó
+		// å¦‚æœæ­£åœ¨è¿æ¥ï¼Œåˆ™å®Œæˆè¿æ¥
 		if (channel.isConnectionPending()) {
 			channel.finishConnect();
 		}
@@ -70,7 +70,7 @@ public class NIOClient {
 	}
 
 	/**
-	 * Æô¶¯¿Í»§¶Ë²âÊÔ
+	 * å¯åŠ¨å®¢æˆ·ç«¯æµ‹è¯•
 	 * 
 	 * @throws IOException
 	 */

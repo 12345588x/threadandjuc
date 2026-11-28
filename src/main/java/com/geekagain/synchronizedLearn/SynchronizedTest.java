@@ -1,8 +1,5 @@
 package com.geekagain.synchronizedLearn;
 
-import org.springframework.objenesis.instantiator.sun.UnsafeFactoryInstantiator;
-import sun.misc.Unsafe;
-
 /**
  * @author 邱润泽 bullock
  */

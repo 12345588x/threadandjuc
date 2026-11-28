@@ -1,8 +1,5 @@
 package com.geek.threadandjuc.juc.exchanger;
 
-import com.sun.org.apache.bcel.internal.generic.NEW;
-import org.omg.CORBA.PRIVATE_MEMBER;
-
 import java.util.concurrent.Exchanger;
 
 public class ExchangerTest1 {
